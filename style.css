@@ -1,0 +1,150 @@
+﻿*{box-sizing:border-box}
+body{margin:0;background:#fcf9f4;color:#271b14;font:15px "Manrope Variable",Arial,sans-serif}
+a,button,select{color:inherit;text-decoration:none;cursor:pointer;font:inherit}
+button{border:none;padding:0;background:none}
+header,nav,.tools,.bar,#filters,.buy,.step,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:0 6%;height:84px;font-size:14px}
+.logo{font:34px "Cormorant Garamond",Georgia;letter-spacing:6px;text-align:center}
+small{display:block;font:bold 11px "Manrope Variable",Arial;letter-spacing:2.5px;text-transform:uppercase;color:#926029}
+.logo small{font-size:9px;letter-spacing:4px;color:inherit}
+nav{gap:40px}
+nav a:hover,nav button:hover,footer button:hover{color:#ad722e}
+.tools{gap:25px}
+.tools button{position:relative}
+svg{width:22px;height:22px;stroke-width:1.6;display:block}
+.tools b{position:absolute;right:-10px;top:-7px;background:#b27939;color:white;border-radius:30px;font-size:11px;padding:3px 6px}
+.mobile{display:none}
+.hero{background:#230e04 url(hero.png) center/cover;color:#fffaf0;height:max(375px,33.33vw);position:relative;display:flex;flex-direction:column;justify-content:center;align-items:start;padding-left:8%}
+.hero small{color:#ecc182;letter-spacing:4px}
+.hero small:before{content:'';display:inline-block;width:38px;border-top:1px solid;vertical-align:middle;margin-right:15px}
+h1,h2,strong{font:500 5.95vw/.94 "Cormorant Garamond",Georgia;margin:1.4vw 0 2vw;letter-spacing:-.035em}
+i{color:#efbe7c}
+.cta,.wa{display:inline-flex;align-items:center;justify-content:center;gap:24px;background:#edbf80;color:#21130a;border-radius:30px;padding:0 25px;height:50px;font:bold 14px "Manrope Variable",Arial}
+.cta span{font:24px "Manrope Variable",Arial}
+.cta:hover,.wa:hover{filter:brightness(1.1)}
+#collection,#detail{padding:42px 6% 70px}
+h2{font-size:clamp(32px,3vw,60px);margin:0}
+.bar{margin-bottom:30px}
+#filters{gap:8px;margin-right:auto;margin-left:2vw}
+#filters button,select,input,.step{border:1px solid #ded6cc;border-radius:30px;background:transparent;padding:11px 21px;font-size:14px}
+#filters [aria-pressed=true],#filters button:hover,footer{background:#281b13;color:white}
+select{width:145px;padding:10px 12px}
+input{width:100%;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 1.6vw}
+.photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:url(collection.png) 0 0/400% 200%;outline:2px solid #fcf9f4;outline-offset:-1px;transition:transform .3s}
+.card:hover .photo{transform:translateY(-4px)}
+.card small{margin-top:19px;font-size:10px;letter-spacing:1.8px}
+strong{display:block;font-size:26px;margin:9px 0;letter-spacing:-.02em}
+
+article{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;margin:35px auto 60px;max-width:1100px}
+article h1{font-size:clamp(40px,4vw,72px)}
+p{line-height:1.7;color:#63584e;margin:22px 0}
+.buy .cta{flex:1;background:#281b13;color:white;padding:0 12px}
+.step{padding:0 10px;height:49px}
+.step button{font-size:20px;width:28px;height:36px}
+.wa{background:#127655;color:white;width:100%;margin-top:15px}
+#detail h2{margin-bottom:28px}
+dialog{background:#fcf9f4;border:none;border-radius:20px;width:min(94%,480px);padding:40px 24px;color:inherit}
+dialog::backdrop{background:#140c0688}
+dialog h2{font-size:32px;margin-bottom:24px}
+.close{position:absolute;top:10px;right:18px;font-size:28px}
+.line{padding:14px 0;border-top:1px solid #ddd}
+.line .photo{width:75px}
+.line .step{margin-top:6px;height:38px}
+@media(max-width:900px){
+nav{gap:15px}
+.bar{flex-wrap:wrap}
+#filters{order:3;width:100%;margin:0;justify-content:start}
+.hero{background-position:63% center;padding-left:5%}
+.hero h1{font-size:6.6vw;margin:22px 0}
+.grid{grid-template-columns:repeat(2,1fr);column-gap:16px}
+}
+@media(max-width:720px){
+header{height:70px}
+.logo{font-size:27px}
+nav{display:none}
+.mobile{display:block}
+.hero{height:500px;background:linear-gradient(0deg,#1b0902 36%,transparent 58%),url(hero.png) 85% top/auto 290px no-repeat,#1b0902;justify-content:end;padding:0 0 28px;align-items:center;text-align:center}
+.hero small{font-size:9px}
+.hero small:before{display:none}
+.hero h1{font-size:46px;margin:13px 0 19px}
+#collection,#detail{padding:28px 4% 50px}
+#filters button,select{padding:10px 13px;font-size:13px}
+select{width:112px}
+.bar{margin-bottom:20px}
+strong{font-size:21px}
+article{display:block}
+article small{margin-top:26px}
+article h1{margin:16px 0}
+footer{font-size:12px}
+}
+
+header{font-weight:600}
+.logo{font-weight:500;line-height:1.05}
+.tools button,.like,.quick{display:grid;place-items:center}
+.feature{position:absolute;bottom:5%;right:5%;display:flex;gap:14px;align-items:center;font-size:13px;background:#201106a8;padding:9px 18px;border:1px solid #ffffff66;border-radius:28px;backdrop-filter:blur(12px)}
+.feature:hover{background:#251304}
+.card{position:relative;font-weight:600}
+.card a{display:block}
+.like,.quick{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:#fffaf3eb}
+.like[aria-pressed=true]{color:#a73b2e}
+.quick{top:auto;bottom:0;right:0;border:1px solid #d5c8b9}
+.quick:hover{color:white;background:#271b14}
+.card svg,.line svg{width:18px}
+.card strong{font-weight:600}
+dialog{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;border-radius:0;padding-top:58px;animation:slide .24s ease-out}
+@keyframes slide{from{transform:translateX(100%)}}
+body:has(dialog[open]){overflow:hidden}
+dialog .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+dialog .card strong{font-size:20px}
+.note{font-size:13px;text-align:center;margin:10px auto 24px}
+.menu{display:grid;gap:25px;justify-items:start}
+.close{top:20px;right:24px}
+.line{gap:8px;font-size:14px}
+@media(max-width:900px){
+nav{display:none}.mobile{display:block}
+.feature{display:none}
+}
+@media(max-width:720px){
+.tools{gap:16px}
+.hero{background-position:center,90% top,center}
+.hero h1{font-size:50px}
+#filters{gap:5px}
+#filters button{padding:10px 12px}
+.quick,.like{width:30px;height:30px}
+.like{right:7px;top:7px}
+.line .photo{width:55px}
+dialog{padding-inline:14px}
+.step{gap:8px;padding:0 5px}
+.card small{font-size:9px}
+.card strong{font-size:20px}
+.wa{gap:8px;padding:0 8px}
+}
+.admin{max-width:540px;margin:auto;padding:30px 5%;min-height:95vh}
+.admin h2{margin:24px 0}
+.admin input{margin-top:12px;font-size:16px}
+.admin button,.admin section{display:flex;gap:14px;align-items:center;margin:12px auto}
+.admin section{flex-direction:column}
+.admin .line{width:100%;padding-block:14px}
+.admin section .photo{width:min(100%,38vh)}
+.admin label.cta{position:relative;overflow:hidden;cursor:pointer}
+.admin label.cta input{position:absolute;inset:0;opacity:0;margin:0;height:100%;cursor:pointer}
+.admin button:disabled{opacity:.5}
+@media(max-width:540px){footer a:nth-child(2){display:none}}
+.admin{padding-inline:min(5%,25px)}
+.admin fieldset{padding:0;border:0;min-width:0}
+.admin .manage,.pair,.visibility{display:flex;gap:12px;align-items:center}
+.admin .manage button{font-size:14px;gap:7px;padding-inline:10px}
+.admin .line span{flex:1;text-align:left;overflow-wrap:anywhere}
+.admin .line small{letter-spacing:.5px;margin-top:6px}
+.admin .line .photo{flex-shrink:0}
+.admin .line svg{flex-shrink:0}
+.admin .visibility input{width:21px;height:21px;margin:0;accent-color:#127655}
+.admin .pair label{min-width:0;flex:1}
+.admin textarea,.admin select{display:block;font:inherit;width:100%;background:none;border:1px solid #ded6cc;border-radius:15px;padding:12px;margin:12px 0 22px}
+.admin .danger{color:#a52626;padding:12px}
+.admin .wa{justify-content:center}
+.admin [role=status]{background:#f0e9dc;padding:14px;border-radius:12px}
+.emptyPhoto{background:#efe5d6;display:grid;place-items:center}
+.card,article>div,.line>div{min-width:0;overflow-wrap:anywhere}
+article p{white-space:pre-wrap}

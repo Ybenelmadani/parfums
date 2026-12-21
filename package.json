@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "express": "^5.3.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.5"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node test.cjs",
+    "start": "node server.mjs"
+  },
+  "type": "module"
+}
