@@ -32,7 +32,7 @@ function Quantity({n,change}){
 function Checkout({cart,catalog}){
  const lines=catalog.filter(p=>cart[p.id])
  const sum=lines.reduce((s,p)=>s+p.price*cart[p.id],0)
- const message=['Bonjour, je souhaite commander chez Ghazouani Parfums',...lines.map(p=>cart[p.id]+' × '+p.name+' ('+p.volume+' ml) — '+money(cart[p.id]*p.price)+' DH'),'Total hors livraison : '+money(sum)+' DH','Pouvez-vous confirmer la disponibilité et les frais de livraison ?'].join('\n')
+ const message=['السلام عليكم، أريد الطلب من متجر غزاواني للعطور',...lines.map(p=>cart[p.id]+' × '+p.name+' ('+p.volume+' مل) — '+money(cart[p.id]*p.price)+' درهم'),'المجموع بدون التوصيل: '+money(sum)+' درهم','هل يمكنكم تأكيد توفر المنتجات وتكلفة التوصيل؟'].join('\n')
  return <><a className="wa" target="_blank" rel="noopener noreferrer" href={'https://wa.me/'+whatsapp+'?text='+encodeURIComponent(message)}><MessageCircle/>Commander sur WhatsApp</a>
  <p className="note">{whatsapp?'Confirmez la livraison avec le vendeur sur WhatsApp.':'Choisissez le contact du vendeur dans WhatsApp.'}</p></>
 }
