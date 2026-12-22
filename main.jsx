@@ -54,7 +54,7 @@ function App(){
        if(!supabase)throw Error()
        const {data,error}=await supabase.from('products').select('*').eq('visible',true).order('id')
        if(error)throw error
-       const items=data.map(p=>({id:p.id,name:p.name,type:p.category,price:Number(p.price),volume:p.volume||50,description:p.description,image:p.image_url||null}))
+       const items=data.map(p=>({id:p.id,name:p.name,type:p.category,price:Number(p.price),volume:p.volume||50,description:p.description,image:p.image_url||p.id}))
        if(id===seq){setProducts(items);setStatus('')}
      }catch(error){
        console.error('Supabase products error:',error)
