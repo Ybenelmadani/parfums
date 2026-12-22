@@ -10,6 +10,11 @@ import {whatsapp} from './catalogue'
 import Admin from './Admin'
 import {supabase} from './supabaseClient'
 const money=n=>Number(n.toFixed(2))
+const productImages=[
+ '/photos/French%20Avenue%20Liquid%20Brun%20Eau%20de%20Parfum%20per%20Uomo%20100%20ml%20_%20Profumo%20Arabo%20Originale.jfif',
+ '/photos/Vulcan%20Feu%20Perfume%20100ml%20Neutral%20Arabic%20Fragrance%20Long%20Lasting%20for%20Men%20_women_.jfif',
+ '/photos/%F0%9F%A5%83%20Lattafa%20Asad%20Bourbon%20EDP%20%28100%20ml%29.jfif'
+]
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
 function useSaved(key){
  const [value,set]=useState(()=>{try{return JSON.parse(localStorage[key])||{}}catch{return {}}})
@@ -54,7 +59,7 @@ function App(){
        if(!supabase)throw Error()
        const {data,error}=await supabase.from('products').select('*').eq('visible',true).order('id')
        if(error)throw error
-       const items=data.map(p=>({id:p.id,name:p.name,type:p.category,price:Number(p.price),volume:p.volume||50,description:p.description,image:p.image_url||p.id}))
+       const items=data.map((p,index)=>({id:p.id,name:p.name,type:p.category,price:Number(p.price),volume:p.volume||50,description:p.description,image:p.image_url||productImages[index%productImages.length]}))
        if(id===seq){setProducts(items);setStatus('')}
      }catch(error){
        console.error('Supabase products error:',error)

@@ -16,7 +16,7 @@ nav a:hover,nav button:hover,footer button:hover{color:#ad722e}
 svg{width:22px;height:22px;stroke-width:1.6;display:block}
 .tools b{position:absolute;right:-10px;top:-7px;background:#b27939;color:white;border-radius:30px;font-size:11px;padding:3px 6px}
 .mobile{display:none}
-.hero{background:#230e04 url(hero.png) center/cover;color:#fffaf0;height:max(375px,33.33vw);position:relative;display:flex;flex-direction:column;justify-content:center;align-items:start;padding-left:8%}
+.hero{background:#230e04 url('/photos/French%20Avenue%20Liquid%20Brun%20Eau%20de%20Parfum%20per%20Uomo%20100%20ml%20_%20Profumo%20Arabo%20Originale.jfif') center/cover;color:#fffaf0;height:max(375px,33.33vw);position:relative;display:flex;flex-direction:column;justify-content:center;align-items:start;padding-left:8%}
 .hero small{color:#ecc182;letter-spacing:4px}
 .hero small:before{content:'';display:inline-block;width:38px;border-top:1px solid;vertical-align:middle;margin-right:15px}
 h1,h2,strong{font:500 5.95vw/.94 "Cormorant Garamond",Georgia;margin:1.4vw 0 2vw;letter-spacing:-.035em}
@@ -33,7 +33,7 @@ h2{font-size:clamp(32px,3vw,60px);margin:0}
 select{width:145px;padding:10px 12px}
 input{width:100%;margin-bottom:24px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 1.6vw}
-.photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:url(collection.png) 0 0/400% 200%;outline:2px solid #fcf9f4;outline-offset:-1px;transition:transform .3s}
+.photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#efe5d6;outline:2px solid #fcf9f4;outline-offset:-1px;transition:transform .3s}
 .card:hover .photo{transform:translateY(-4px)}
 .card small{margin-top:19px;font-size:10px;letter-spacing:1.8px}
 strong{display:block;font-size:26px;margin:9px 0;letter-spacing:-.02em}
@@ -66,7 +66,7 @@ header{height:70px}
 .logo{font-size:27px}
 nav{display:none}
 .mobile{display:block}
-.hero{height:500px;background:linear-gradient(0deg,#1b0902 36%,transparent 58%),url(hero.png) 85% top/auto 290px no-repeat,#1b0902;justify-content:end;padding:0 0 28px;align-items:center;text-align:center}
+.hero{height:500px;background:linear-gradient(0deg,#1b0902 36%,transparent 58%),url('/photos/French%20Avenue%20Liquid%20Brun%20Eau%20de%20Parfum%20per%20Uomo%20100%20ml%20_%20Profumo%20Arabo%20Originale.jfif') 85% top/auto 290px no-repeat,#1b0902;justify-content:end;padding:0 0 28px;align-items:center;text-align:center}
 .hero small{font-size:9px}
 .hero small:before{display:none}
 .hero h1{font-size:46px;margin:13px 0 19px}
