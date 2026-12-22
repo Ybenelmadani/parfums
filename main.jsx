@@ -8,6 +8,7 @@ import './style.css'
 import {whatsapp} from './catalogue'
 
 import Admin from './Admin'
+import {supabase} from './supabaseClient'
 const money=n=>Number(n.toFixed(2))
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
 function useSaved(key){
@@ -50,9 +51,10 @@ function App(){
    async function sync(){
      const id=++seq
      try{
-       const res=await fetch('/api/products',{cache:'no-store'})
-       if(!res.ok)throw Error()
-       const items=await res.json()
+       if(!supabase)throw Error()
+       const {data,error}=await supabase.from('products').select('*').eq('visible',true).order('id')
+       if(error)throw error
+       const items=data.map(p=>({id:p.id,name:p.name,type:p.category,price:Number(p.price),volume:p.volume||50,description:p.description,image:p.image_url||null}))
        if(id===seq){setProducts(items);setStatus('')}
      }catch{if(id===seq)setStatus('Catalogue indisponible. Rechargez la page.')}
    }
