@@ -56,7 +56,10 @@ function App(){
        if(error)throw error
        const items=data.map(p=>({id:p.id,name:p.name,type:p.category,price:Number(p.price),volume:p.volume||50,description:p.description,image:p.image_url||null}))
        if(id===seq){setProducts(items);setStatus('')}
-     }catch{if(id===seq)setStatus('Catalogue indisponible. Rechargez la page.')}
+     }catch(error){
+       console.error('Supabase products error:',error)
+       if(id===seq)setStatus('Erreur Supabase : '+(error?.message||'connexion impossible'))
+     }
    }
    sync()
    const timer=setInterval(()=>{if(!document.hidden)sync()},30000)
