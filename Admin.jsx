@@ -2,11 +2,12 @@
 import {LogOut,Save,Plus,Trash2} from 'lucide-react'
 import {supabase} from './supabaseClient'
 const empty={name:'',category:'Mixte',price:'',volume:50,description:'',visible:true,image_url:''}
+const fallback=['/photos/French%20Avenue%20Liquid%20Brun%20Eau%20de%20Parfum%20per%20Uomo%20100%20ml%20_%20Profumo%20Arabo%20Originale.jfif','/photos/Vulcan%20Feu%20Perfume%20100ml%20Neutral%20Arabic%20Fragrance%20Long%20Lasting%20for%20Men%20_women_.jfif','/photos/%F0%9F%A5%83%20Lattafa%20Asad%20Bourbon%20EDP%20%28100%20ml%29.jfif']
 export default function Admin({Photo}){
  const [session,setSession]=useState(null),[items,setItems]=useState([]),[draft,setDraft]=useState(null),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[photo,setPhoto]=useState(null)
  useEffect(()=>{supabase.auth.getSession().then(({data})=>setSession(data.session));const {data}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>data.subscription.unsubscribe()},[])
  useEffect(()=>{if(session)load()},[session])
- async function load(){const {data,error}=await supabase.from('products').select('*').order('id');if(error)setNotice(error.message);else setItems(data)}
+ async function load(){const {data,error}=await supabase.from('products').select('*').order('id');if(error)setNotice(error.message);else setItems(data.map((p,i)=>({...p,image:p.image_url||fallback[i%fallback.length]})))}
  async function login(e){e.preventDefault();setBusy(true);const {error}=await supabase.auth.signInWithPassword({email:e.target.email.value,password:e.target.password.value});if(error)setNotice(error.message);setBusy(false)}
  async function save(e){e.preventDefault();setBusy(true);let values={...draft,price:Number(draft.price),volume:Number(draft.volume)};if(photo){const path=(draft.id||'new')+'-'+Date.now();const upload=await supabase.storage.from('product-images').upload(path,photo,{upsert:true,contentType:photo.type});if(upload.error){setNotice(upload.error.message);setBusy(false);return}values.image_url=supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl}const result=draft.id?await supabase.from('products').update(values).eq('id',draft.id):await supabase.from('products').insert(values);if(result.error)setNotice(result.error.message);else{setNotice('Produit enregistrÃ©.');setDraft(null);setPhoto(null);await load()}setBusy(false)}
  async function remove(p){if(!confirm('Supprimer '+p.name+' ?'))return;const {error}=await supabase.from('products').delete().eq('id',p.id);if(error)setNotice(error.message);else load()}
