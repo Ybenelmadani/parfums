@@ -27,7 +27,7 @@ function Quantity({n,change}){
 function Checkout({cart,catalog}){
  const lines=catalog.filter(p=>cart[p.id])
  const sum=lines.reduce((s,p)=>s+p.price*cart[p.id],0)
- const message=['Bonjour, je souhaite commander chez NÉRA',...lines.map(p=>cart[p.id]+' × '+p.name+' ('+p.volume+' ml) — '+money(cart[p.id]*p.price)+' DH'),'Total hors livraison : '+money(sum)+' DH','Pouvez-vous confirmer la disponibilité et les frais de livraison ?'].join('\n')
+ const message=['Bonjour, je souhaite commander chez Ghazouani Parfums',...lines.map(p=>cart[p.id]+' × '+p.name+' ('+p.volume+' ml) — '+money(cart[p.id]*p.price)+' DH'),'Total hors livraison : '+money(sum)+' DH','Pouvez-vous confirmer la disponibilité et les frais de livraison ?'].join('\n')
  return <><a className="wa" target="_blank" rel="noopener noreferrer" href={'https://wa.me/'+whatsapp+'?text='+encodeURIComponent(message)}><MessageCircle/>Commander sur WhatsApp</a>
  <p className="note">{whatsapp?'Confirmez la livraison avec le vendeur sur WhatsApp.':'Choisissez le contact du vendeur dans WhatsApp.'}</p></>
 }
@@ -87,7 +87,7 @@ function App(){
  return ()=>window.removeEventListener('hashchange',sync)
  },[])
  useEffect(()=>{
- document.title=(current?.name||'Maison de parfums')+' | NÉRA'
+ document.title=(current?.name||'Maison de parfums')+' | Ghazouani Parfums'
  if(hash==='#collection')document.getElementById('collection')?.scrollIntoView()
  else scrollTo(0,0)
  },[hash,current?.id])
@@ -107,7 +107,7 @@ function App(){
  const links=<><a href="#" onClick={()=>show('')}>Accueil</a>{['Femme','Homme','Mixte'].map(t=><button key={t} onClick={()=>browse(t)}>{t}</button>)}<button onClick={()=>show('Comment commander ?')}>Guide de commande</button></>
  return <>
  <header><button className="mobile" aria-label="Menu" onClick={()=>show('Menu')}><Menu/></button>
- <a className="logo" href="#">NÉRA<small>PARFUMS</small></a>
+ <a className="logo brand-name" href="#">Ghazouani<small>PARFUMS</small></a>
  <nav>{links}</nav><div className="tools">
  <button aria-label="Recherche" onClick={()=>{search('');show('Recherche')}}><Search/></button>
  <button aria-label="Favoris" onClick={()=>show('Mes favoris')}><Heart/>{saved.length>0&&<b>{saved.length}</b>}</button>
@@ -120,7 +120,7 @@ function App(){
  <section id="collection"><div className="bar"><h2>Nos parfums</h2><div id="filters">{['Tous','Femme','Homme','Mixte'].map(t=><button key={t} aria-pressed={category===t} onClick={()=>filter(t)}>{t}</button>)}</div>
  <select aria-label="Trier par" value={sort} onChange={e=>order(e.target.value)}><option value="">Trier par</option><option value="1">Prix croissant</option><option value="-1">Prix décroissant</option><option value="az">Nom A–Z</option></select></div>
  {list.length?cards(list):<p>{status||'Aucun parfum disponible dans cette sélection.'}</p>}</section></main>}
- <footer><a href="#admin">Espace vendeur</a><a href="#">NÉRA PARFUMS</a><button onClick={()=>show('Comment commander ?')}>Comment commander ?</button></footer>
+ <footer><a href="#admin">Espace vendeur</a><a href="#">Ghazouani Parfums</a><button onClick={()=>show('Comment commander ?')}>Comment commander ?</button></footer>
  {panel&&<Drawer key={panel} title={panel} close={()=>{show('');search('')}}>
  {panel==='Menu'&&<div className="menu">{links}</div>}
  {panel==='Recherche'&&<><input autoFocus type="search" placeholder="Parfum ou note olfactive…" value={query} onChange={e=>search(e.target.value)}/>{products.some(match)?cards(products.filter(match)):<p>Aucun parfum trouvé.</p>}</>}

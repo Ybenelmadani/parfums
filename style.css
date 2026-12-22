@@ -5,6 +5,8 @@ button{border:none;padding:0;background:none}
 header,nav,.tools,.bar,#filters,.buy,.step,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
 header,footer{padding:0 6%;height:84px;font-size:14px}
 .logo{font:34px "Cormorant Garamond",Georgia;letter-spacing:6px;text-align:center}
+.brand-name{font-size:25px;letter-spacing:2px;font-weight:600}
+.brand-name small{letter-spacing:4px}
 small{display:block;font:bold 11px "Manrope Variable",Arial;letter-spacing:2.5px;text-transform:uppercase;color:#926029}
 .logo small{font-size:9px;letter-spacing:4px;color:inherit}
 nav{gap:40px}
